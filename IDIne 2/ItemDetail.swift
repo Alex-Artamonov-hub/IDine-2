@@ -10,6 +10,8 @@ import SwiftUI
 struct ItemDetail: View {
     let item: MenuItem
     
+    @EnvironmentObject var order: Order
+    
     var body: some View {
         VStack {
             ZStack(alignment: .bottomTrailing) {
@@ -27,6 +29,10 @@ struct ItemDetail: View {
                 Text(item.description)
                     .padding()
                 
+                Button("Order This") {
+                    order.add(item: item)
+                }
+                .buttonStyle(.borderedProminent)
                 
                 Spacer()
             }
@@ -38,5 +44,6 @@ struct ItemDetail: View {
 #Preview {
     NavigationStack{
         ItemDetail(item: MenuItem.example)
+            .environmentObject(Order())
     }
 }
