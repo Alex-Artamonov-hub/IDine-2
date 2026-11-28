@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct IDIne_2App: App {
+    @StateObject var order = Order()
+    
+    
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(order)
         }
     }
 }
