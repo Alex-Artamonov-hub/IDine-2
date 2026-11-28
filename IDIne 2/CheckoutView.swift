@@ -13,6 +13,12 @@ struct CheckoutView: View {
     let paymentTypes = ["Cash", "Credit Card", "iDine Points"]
     @State private var paymentType = "Cash"
     
+    @State private var addLoyaltyDetails = false
+    @State private var loyaltyNumber = ""
+    
+    let tipAmounts = [10,15,20,25,0]
+    @State private var tipAmount = 15
+    
     var body: some View {
         VStack{
             Section{
@@ -21,13 +27,31 @@ struct CheckoutView: View {
                         Text($0)
                     }
                 }
+                
+                Toggle("Add iDine loyalty card", isOn: $addLoyaltyDetails)
+                
+                if addLoyaltyDetails{
+                    TextField("Enter you iDine ID", text: $loyaltyNumber)
+                }
             }
+            Section("Add a Tip?"){
+                Picker("Percentage:", selection: $tipAmount){
+                    ForEach(tipAmounts, id: \.self) {
+                        Text("\($0)%")
+                    }
+                }
+                .pickerStyle(.segmented)
+            }
+            Section("Total: $100"){
+                Button("Confirm Order"){
+                    
+                }
+            }
+            .navigationTitle("Payment")
+            .navigationBarTitleDisplayMode(.inline)
         }
-        .navigationTitle("Payment")
-        .navigationBarTitleDisplayMode(.inline)
     }
 }
-
 #Preview {
     CheckoutView()
         .environmentObject(Order())
